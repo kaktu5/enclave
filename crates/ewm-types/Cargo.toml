@@ -1,0 +1,12 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "ewm-types"
+version.workspace = true
+
+[dependencies]
+rkyv.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

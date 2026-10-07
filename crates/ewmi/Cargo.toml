@@ -1,0 +1,12 @@
+[package]
+description = "Interpreter that runs EWM wrappers"
+edition.workspace = true
+license.workspace = true
+name = "ewmi"
+version.workspace = true
+
+[dependencies]
+ewm-types.workspace = true
+
+[lints]
+workspace = true

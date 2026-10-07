@@ -1,0 +1,27 @@
+{
+  updates: [
+    {
+      package-ecosystem: "nix",
+      directory: "/",
+      schedule: {
+        interval: "weekly",
+        day: "friday",
+      },
+      groups: {
+        dependencies: {patterns: ["*"]},
+      },
+    },
+    {
+      package-ecosystem: "cargo",
+      directory: "/",
+      schedule: {
+        interval: "weekly",
+        day: "friday",
+      },
+      groups: {
+        dependencies: {patterns: ["*"]},
+      },
+    },
+  ],
+  version: 2,
+}
