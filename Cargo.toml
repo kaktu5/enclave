@@ -1,0 +1,51 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "EUPL-1.2"
+version = "0.0.0"
+
+[workspace.dependencies]
+ewm-types.path = "crates/ewm-types"
+rkyv = { default-features = false, features = ["pointer_width_16", "std"], version = "0.8.18" }
+serde = { features = ["derive"], version = "1.0.229" }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = "debuginfo"
+
+[profile.release.package.ewmi]
+strip = true
+
+[workspace.lints.clippy]
+nursery = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+blanket-clippy-restriction-lints = "allow"
+restriction = { level = "warn", priority = -1 }
+
+arbitrary-source-item-ordering = "allow"
+exhaustive-enums = "allow"
+exhaustive-structs = "allow"
+field-scoped-visibility-modifiers = "allow"
+implicit-return = "allow"
+inline-trait-bounds = "allow"
+min-ident-chars = "allow"
+missing-docs-in-private-items = "allow"
+mod-module-files = "allow"
+needless-borrowed-reference = "allow"
+pub-with-shorthand = "allow"
+question-mark-used = "allow"
+ref-patterns = "allow"
+return-and-then = "allow"
+single-call-fn = "allow"
+single-char-lifetime-names = "allow"
+std-instead-of-alloc = "allow"
+std-instead-of-core = "allow"
