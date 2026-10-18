@@ -6,32 +6,32 @@ use std::{collections::BTreeSet, iter, path::Path};
 use serde::Deserialize;
 
 use self::{
-  tree::{merge, scan, Conflict, Tree},
+  tree::{Conflict, Tree, merge, scan},
   write::write,
 };
 use crate::attrs::{Attrs, Outputs};
 
 #[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Manifest {
-  inputs: Vec<Outputs>,
-  overlays: Vec<Outputs>,
+  paths: Vec<Outputs>,
+  override_paths: Vec<Outputs>,
 }
 
 impl Manifest {
   fn provided(&self) -> impl Iterator<Item = &str> {
     self
-      .inputs
+      .paths
       .iter()
-      .chain(&self.overlays)
+      .chain(&self.override_paths)
       .flat_map(|outputs| outputs.keys().map(String::as_str))
   }
 
   fn sources<'a>(&'a self, name: &'a str) -> impl Iterator<Item = (&'a Path, bool)> + 'a {
-    let plain = self.inputs.iter().map(|outputs| (outputs, false));
-    let overlays = self.overlays.iter().map(|outputs| (outputs, true));
-    plain
-      .chain(overlays)
+    let paths = self.paths.iter().map(|outputs| (outputs, false));
+    let override_paths = self.override_paths.iter().map(|outputs| (outputs, true));
+    paths
+      .chain(override_paths)
       .filter_map(move |(outputs, overrides)| outputs.get(name).map(|src| (src.as_path(), overrides)))
   }
 }

@@ -1,39 +1,41 @@
 {
   lib,
   ewm,
-  stdenvNoCC,
 }: let
   inherit (lib.attrsets) genAttrs;
   inherit (lib.lists) concatMap unique;
   inherit (lib.meta) getExe;
-  inherit (stdenvNoCC) mkDerivation;
+
+  toOutputs = p: genAttrs p.outputs (o: "${p.${o}}");
 in
   {
     name ? package.name,
     package,
     extraPaths ? [],
-    overlays ? [],
-    passthru ? {},
-    meta ? {},
-  }: let
-    toOutputs = p: genAttrs p.outputs (o: "${p.${o}}");
-  in
-    mkDerivation {
-      inherit name passthru meta;
+    overridePaths ? [],
+    passthru ? package.passthru or {},
+    meta ? package.meta or {},
+  }:
+    derivation {
+      inherit name;
+      inherit (ewm) system;
+
       outputs =
         [package]
-        ++ extraPaths ++ overlays
+        ++ extraPaths ++ overridePaths
         |> concatMap (p: p.outputs)
         |> unique;
 
+      builder = getExe ewm;
+      args = ["join"];
+
       __structuredAttrs = true;
       manifest = {
-        inputs = [package] ++ extraPaths |> map toOutputs;
-        overlays = overlays |> map toOutputs;
+        paths = [package] ++ extraPaths |> map toOutputs;
+        overridePaths = overridePaths |> map toOutputs;
       };
 
       preferLocalBuild = true;
       allowSubstitutes = false;
-
-      buildCommand = "${getExe ewm} join \"$NIX_ATTRS_JSON_FILE\"";
     }
+    // {inherit passthru meta;}
