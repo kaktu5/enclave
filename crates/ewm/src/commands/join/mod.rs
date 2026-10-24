@@ -11,7 +11,7 @@ use self::{
 };
 use crate::attrs::{Attrs, Outputs};
 
-#[derive(Debug, Deserialize)]
+#[derive(Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Manifest {
   paths: Vec<Outputs>,

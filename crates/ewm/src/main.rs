@@ -7,9 +7,20 @@ use std::{
   process::ExitCode,
 };
 
-use commands::join;
+use commands::{join, write};
 
 const EWMI_EXE: Option<&str> = option_env!("EWMI_EXE");
+
+macro_rules! dispatch {
+  ($args:expr; $($name:literal => $run:path),+ $(,)?) => {
+    match *$args.as_slice() {
+      $([ref cmd] if cmd == $name => $crate::attrs::load_then($run),)+
+      [] => Err(String::from("missing subcommand")),
+      [ref cmd] => Err(format!("unknown subcommand: `{cmd}`")),
+      [..] => Err(String::from("too many arguments")),
+    }
+  };
+}
 
 #[expect(clippy::print_stderr, reason = "the only place that reports errors")]
 fn main() -> ExitCode {
@@ -19,13 +30,11 @@ fn main() -> ExitCode {
   );
 
   let args: Vec<String> = env::args().skip(1).collect();
-  match *args.as_slice() {
-    [ref cmd] if cmd == "join" => attrs::load_then(join::run),
-
-    [] => Err(String::from("missing subcommand")),
-    [ref cmd] => Err(format!("unknown subcommand: `{cmd}`")),
-    [..] => Err(String::from("too many arguments")),
-  }
+  dispatch!(
+    args;
+    "join" => join::run,
+    "write" => write::run
+  )
   .inspect_err(|e| eprintln!("error: {e}"))
   .map_or(ExitCode::FAILURE, |()| ExitCode::SUCCESS)
 }
