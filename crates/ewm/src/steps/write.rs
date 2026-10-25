@@ -1,4 +1,5 @@
 use std::{
+  collections::BTreeMap,
   fs::{self, OpenOptions},
   io::Write as _,
   os::unix::fs::{OpenOptionsExt as _, symlink},
@@ -7,13 +8,16 @@ use std::{
 
 use serde::Deserialize;
 
-use crate::attrs::Attrs;
+use super::Step;
+use crate::attrs::Outputs;
 
-type Manifest = Vec<File>;
+#[derive(Deserialize)]
+#[serde(transparent)]
+pub struct Manifest(BTreeMap<String, Vec<File>>);
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields, tag = "kind", rename_all = "camelCase")]
-pub enum File {
+enum File {
   Text {
     target: PathBuf,
     text: String,
@@ -43,10 +47,13 @@ impl File {
   }
 }
 
-pub fn run(attrs: &Attrs<Manifest>) -> Result<(), String> {
-  let out = attrs.output("out")?;
-
-  attrs.manifest.iter().try_for_each(|file| create(out, file))
+impl Step for Manifest {
+  fn run(&self, outputs: &Outputs) -> Result<(), String> {
+    self.0.iter().try_for_each(|(name, files)| {
+      let out = outputs.path(name)?;
+      files.iter().try_for_each(|file| create(out, file))
+    })
+  }
 }
 
 fn create(out: &Path, file: &File) -> Result<(), String> {

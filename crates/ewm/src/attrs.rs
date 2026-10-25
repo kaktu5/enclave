@@ -6,22 +6,36 @@ use std::{
 
 use serde::{Deserialize, de::DeserializeOwned};
 
-pub type Outputs = BTreeMap<String, PathBuf>;
+#[derive(Deserialize)]
+#[serde(transparent)]
+pub struct Outputs(BTreeMap<String, PathBuf>);
+
+impl Outputs {
+  pub fn path(&self, name: &str) -> Result<&Path, String> {
+    self
+      .0
+      .get(name)
+      .map(PathBuf::as_path)
+      .ok_or_else(|| format!("no output `{name}`"))
+  }
+
+  pub fn iter(&self) -> impl Iterator<Item = (&str, &Path)> {
+    self.0.iter().map(|(name, path)| (name.as_str(), path.as_path()))
+  }
+
+  pub fn names(&self) -> impl Iterator<Item = &str> {
+    self.0.keys().map(String::as_str)
+  }
+
+  pub fn paths(&self) -> impl Iterator<Item = &Path> {
+    self.0.values().map(PathBuf::as_path)
+  }
+}
 
 #[derive(Deserialize)]
 pub struct Attrs<M> {
   pub outputs: Outputs,
   pub manifest: M,
-}
-
-impl<M> Attrs<M> {
-  pub fn output(&self, name: &str) -> Result<&Path, String> {
-    self
-      .outputs
-      .get(name)
-      .map(PathBuf::as_path)
-      .ok_or_else(|| format!("derivation has no output `{name}`"))
-  }
 }
 
 pub fn load_then<M, F, T>(f: F) -> Result<T, String>

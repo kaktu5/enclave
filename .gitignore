@@ -17,7 +17,9 @@
 !/pkgs/*.nix
 
 !/.cade
+!/.clippy.toml
 !/.editorconfig
+!/.prettierrc.yml
 !/.rustfmt.toml
 !/.taplo.toml
 !/Cargo.lock

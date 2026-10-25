@@ -27,10 +27,9 @@ in
         |> unique;
 
       builder = getExe ewm;
-      args = ["join"];
 
       __structuredAttrs = true;
-      manifest = {
+      manifest.join = {
         paths = [package] ++ extraPaths |> map toOutputs;
         overridePaths = overridePaths |> map toOutputs;
       };

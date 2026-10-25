@@ -5,7 +5,7 @@ name = "ewm-types"
 version.workspace = true
 
 [dependencies]
-rkyv.workspace = true
+postcard.workspace = true
 serde.workspace = true
 
 [lints]
