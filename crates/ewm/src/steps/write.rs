@@ -31,19 +31,16 @@ enum File {
 }
 
 impl File {
-  fn target(&self) -> Result<&Path, String> {
+  fn target(&self) -> Result<PathBuf, String> {
     let (Self::Text { ref target, .. } | Self::Link { ref target, .. }) = *self;
 
-    target
-      .components()
-      .all(|c| matches!(c, Component::Normal(_)))
-      .then_some(target.as_path())
-      .ok_or_else(|| {
-        format!(
-          "`{}`: target must be a relative path without `.` or `..`",
-          target.display()
-        )
-      })
+    match target.components().peekable().peek() {
+      Some(_) if target.components().all(|c| matches!(c, Component::Normal(_))) => Ok(target.components().collect()),
+      _ => Err(format!(
+        "target must be a normalized, non-empty relative path: `{}`",
+        target.display()
+      )),
+    }
   }
 }
 
