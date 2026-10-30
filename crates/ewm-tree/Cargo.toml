@@ -1,0 +1,11 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "ewm-tree"
+version.workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[lints]
+workspace = true
