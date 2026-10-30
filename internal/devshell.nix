@@ -23,6 +23,6 @@ in
       inherit (pkgs) clippy rust-analyzer;
 
       # toml
-      inherit (pkgs) taplo;
+      inherit (pkgs) tombi;
     };
   }

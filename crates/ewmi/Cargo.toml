@@ -1,9 +1,9 @@
 [package]
-description = "Enclave Wrapper Manifest Interpreter"
-edition.workspace = true
-license.workspace = true
 name = "ewmi"
 version.workspace = true
+edition.workspace = true
+description = "Enclave Wrapper Manifest Interpreter"
+license.workspace = true
 
 [dependencies]
 ewm-types.workspace = true

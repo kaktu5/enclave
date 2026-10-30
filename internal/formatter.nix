@@ -8,18 +8,14 @@
 in
   writeShellApplication {
     name = "enclave-nix3-fmt-wrapper";
-
     runtimeInputs = attrValues {
       inherit rustfmt;
-      inherit (pkgs) alejandra fd prettier taplo;
+      inherit (pkgs) alejandra fd prettier tombi;
     };
-
-    runtimeEnv.RUST_LOG = "warn";
-
     text = ''
-      fd "$@" -t f -e json -e md -e yml -X prettier --write --log-level warn
+      fd "$@" -t f -e md -e yml -X prettier --write --log-level warn
       fd "$@" -t f -e nix -E lon.nix -X alejandra --quiet
       fd "$@" -t f -e rs -X rustfmt
-      fd "$@" -t f -e toml -X taplo format
+      fd "$@" -t f -e toml -X tombi format --quiet
     '';
   }

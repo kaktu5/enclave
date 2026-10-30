@@ -2,6 +2,14 @@ allow-panic-in-tests = true
 allow-unwrap-in-tests = true
 
 disallowed-types = [
-  { path = "std::collections::HashMap", reason = "`std::collections::HashMap` iteration order is non-deterministic, prefer", replacement = "std::collections::BTreeMap" },
-  { path = "std::collections::HashSet", reason = "`std::collections::HashSet` iteration order is non-deterministic, prefer", replacement = "std::collections::BTreeSet" },
+  {
+    path = "std::collections::HashMap",
+    reason = "`std::collections::HashMap` iteration order is non-deterministic, prefer",
+    replacement = "std::collections::BTreeMap",
+  },
+  {
+    path = "std::collections::HashSet",
+    reason = "`std::collections::HashSet` iteration order is non-deterministic, prefer",
+    replacement = "std::collections::BTreeSet",
+  },
 ]

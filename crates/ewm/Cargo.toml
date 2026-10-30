@@ -1,9 +1,9 @@
 [package]
-description = "Build-time tooling for Enclave Wrapper Manifests"
-edition.workspace = true
-license.workspace = true
 name = "ewm"
 version.workspace = true
+edition.workspace = true
+description = "Build-time tooling for Enclave Wrapper Manifests"
+license.workspace = true
 
 [dependencies]
 ewm-tree.workspace = true

@@ -1,0 +1,14 @@
+toml-version = "v1.1.0"
+
+format.rules = {
+  line-width = 120,
+  trailing-comment-space-width = 1,
+}
+
+schemas = [
+  {
+    toml-version = "v1.0.0", # Nix can't parse v1.1.0; needed to read `[package]` metadata.
+    path = "tombi://www.schemastore.org/cargo.json",
+    include = ["Cargo.toml"],
+  },
+]

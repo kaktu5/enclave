@@ -18,7 +18,7 @@
 !/.editorconfig
 !/.prettierrc.yml
 !/.rustfmt.toml
-!/.taplo.toml
+!/.tombi.toml
 !/Cargo.lock
 !/Cargo.toml
 !/flake.lock
