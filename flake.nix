@@ -20,7 +20,7 @@
       pkgs = nixpkgs.legacyPackages.${system};
       fenix = (import sources.fenix {inherit pkgs;}).latest;
 
-      formatterInputs = [pkgs.alejandra pkgs.prettier pkgs.tombi fenix.rustfmt];
+      formatterInputs = [pkgs.alejandra pkgs.rumdl pkgs.tombi fenix.rustfmt];
     in {
       devShells.default = pkgs.mkShell {
         inputsFrom = [self.legacyPackages.${system}.ewm];
@@ -39,7 +39,7 @@
         name = "nix3-fmt-wrapper";
         runtimeInputs = [pkgs.fd] ++ formatterInputs;
         text = ''
-          fd -t f -e md -e yml -X prettier --write --log-level warn
+          fd -t f -e md -X rumdl fmt --quiet
           fd -t f -e nix -E lon.nix -X alejandra --quiet
           fd -t f -e rs -X rustfmt
           fd -t f -e toml -X tombi format --quiet
