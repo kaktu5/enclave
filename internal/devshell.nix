@@ -16,7 +16,7 @@ in
 
     packages = attrValues {
       # nix
-      inherit (pkgs) alejandra nixd npins;
+      inherit (pkgs) alejandra lon nixd;
 
       # rust
       inherit rustfmt;

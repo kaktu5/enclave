@@ -5,7 +5,7 @@
     self,
     nixpkgs,
   }: let
-    sources = import ./npins;
+    sources = import ./lon.nix;
 
     inherit (nixpkgs) lib;
     inherit (lib.attrsets) mapAttrs zipAttrsWith;

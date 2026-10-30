@@ -17,8 +17,8 @@ in
     runtimeEnv.RUST_LOG = "warn";
 
     text = ''
-      fd "$@" -t f -e json -e md -e yml -E npins/sources.json -X prettier --write --log-level warn
-      fd "$@" -t f -e nix -E npins/default.nix -X alejandra --quiet
+      fd "$@" -t f -e json -e md -e yml -X prettier --write --log-level warn
+      fd "$@" -t f -e nix -E lon.nix -X alejandra --quiet
       fd "$@" -t f -e rs -X rustfmt
       fd "$@" -t f -e toml -X taplo format
     '';

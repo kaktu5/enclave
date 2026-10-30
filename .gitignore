@@ -11,9 +11,6 @@
 
 !/internal/*.nix
 
-!/npins/default.nix
-!/npins/sources.json
-
 !/pkgs/*.nix
 
 !/.cade
@@ -27,4 +24,6 @@
 !/flake.lock
 !/flake.nix
 !/license
+!/lon.lock
+!/lon.nix
 !/readme.md
