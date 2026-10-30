@@ -18,11 +18,35 @@
   in
     mapSystems ["aarch64-darwin" "aarch64-linux" "x86_64-linux"] (system: let
       pkgs = nixpkgs.legacyPackages.${system};
-      rustfmt = (import sources.fenix {inherit pkgs;}).latest.rustfmt;
-    in {
-      devShells.default = import ./internal/devshell.nix {inherit lib pkgs rustfmt self;};
+      inherit ((import sources.fenix {inherit pkgs;}).latest) rustfmt;
 
-      formatter = import ./internal/formatter.nix {inherit lib pkgs rustfmt;};
+      formatterInputs = [rustfmt pkgs.alejandra pkgs.prettier pkgs.tombi];
+    in {
+      devShells.default = pkgs.mkShell {
+        inputsFrom = [self.legacyPackages.${system}.ewm];
+        packages =
+          formatterInputs
+          ++ [
+            # nix
+            pkgs.lon
+            pkgs.nixd
+
+            # rust
+            pkgs.clippy
+            pkgs.rust-analyzer
+          ];
+      };
+
+      formatter = pkgs.writeShellApplication {
+        name = "nix3-fmt-wrapper";
+        runtimeInputs = [pkgs.fd] ++ formatterInputs;
+        text = ''
+          fd "$@" -t f -e md -e yml -X prettier --write --log-level warn
+          fd "$@" -t f -e nix -E lon.nix -X alejandra --quiet
+          fd "$@" -t f -e rs -X rustfmt
+          fd "$@" -t f -e toml -X tombi format --quiet
+        '';
+      };
 
       legacyPackages = import ./pkgs {inherit lib pkgs;};
     });

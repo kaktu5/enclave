@@ -9,8 +9,6 @@
 !/crates/**/*.rs
 !/crates/**/*.toml
 
-!/internal/*.nix
-
 !/pkgs/*.nix
 
 !/.cade
