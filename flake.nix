@@ -6,7 +6,7 @@
     nixpkgs,
   }: let
     # Dev-only inputs, lazily fetched and kept out of consumers' flake.lock.
-    sources = import ./lon.nix;
+    dev = import ./lon.nix;
 
     inherit (nixpkgs) lib;
     inherit (lib.attrsets) mapAttrs mergeAttrsList zipAttrsWith;
@@ -18,21 +18,21 @@
   in
     mapSystems ["aarch64-darwin" "aarch64-linux" "x86_64-linux"] (system: let
       pkgs = nixpkgs.legacyPackages.${system};
-      fenix = (import sources.fenix {inherit pkgs;}).latest;
+      fenix = (import dev.fenix {inherit pkgs system;}).latest;
 
       formatterInputs = [pkgs.alejandra pkgs.rumdl pkgs.tombi fenix.rustfmt];
     in {
       devShells.default = pkgs.mkShell {
         inputsFrom = [self.legacyPackages.${system}.ewm];
         packages =
-          formatterInputs
-          ++ [
+          [
             pkgs.lon
             pkgs.nixd
 
             pkgs.clippy
             pkgs.rust-analyzer
-          ];
+          ]
+          ++ formatterInputs;
       };
 
       formatter = pkgs.writeShellApplication {
