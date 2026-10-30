@@ -14,7 +14,7 @@
 !/.cade
 !/.clippy.toml
 !/.editorconfig
-!/.prettierrc.yml
+!/.rumdl.toml
 !/.rustfmt.toml
 !/.tombi.toml
 !/Cargo.lock
