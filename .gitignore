@@ -4,7 +4,7 @@
 
 !/.cargo/config.toml
 
-!/.github/**.yml
+!/.github/**/*.yml
 
 !/crates/**/*.rs
 !/crates/**/*.toml

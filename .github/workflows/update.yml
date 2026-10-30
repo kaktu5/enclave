@@ -1,0 +1,21 @@
+{
+  name: "Update Nix dependencies",
+  on: { schedule: [{ cron: "0 0 * * 5" }], workflow_dispatch: {} },
+  jobs:
+    {
+      update:
+        {
+          runs-on: "ubuntu-latest",
+          container: { image: "nixos/nix:latest", options: "--user root" },
+          permissions: { contents: "write", "pull-requests": "write", issues: "write" },
+          steps:
+            [
+              { uses: "actions/checkout@v7" },
+              {
+                env: { LON_TOKEN: "${{ secrets.GITHUB_TOKEN }}", LON_LABELS: "lon,bot" },
+                run: "nix run .#lon -- bot github",
+              },
+            ],
+        },
+    },
+}

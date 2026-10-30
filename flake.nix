@@ -10,6 +10,7 @@
     inherit (nixpkgs) lib;
     inherit (lib.attrsets) mapAttrs zipAttrsWith;
     inherit (lib.lists) foldl';
+    inherit (lib.meta) getExe;
 
     mapSystems = systems: f:
       systems
@@ -20,6 +21,11 @@
       pkgs = nixpkgs.legacyPackages.${system};
       rustfmt = (import sources.fenix {inherit pkgs;}).latest.rustfmt;
     in {
+      apps.lon = {
+        type = "app";
+        program = getExe pkgs.lon;
+      };
+
       devShells.default = import ./internal/devshell.nix {inherit lib pkgs rustfmt self;};
 
       formatter = import ./internal/formatter.nix {inherit lib pkgs rustfmt;};
