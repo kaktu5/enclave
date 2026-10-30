@@ -1,24 +1,21 @@
 {
   name: "Update Lon dependencies",
   on: { schedule: [{ cron: "0 0 * * 5" }], workflow_dispatch: {} },
-  jobs:
-    {
-      update:
+  jobs: {
+    update: {
+      runs-on: "ubuntu-latest",
+      permissions: { contents: "write", "pull-requests": "write", issues: "write" },
+      steps: [
+        { uses: "actions/checkout@v7" },
         {
-          runs-on: "ubuntu-latest",
-          permissions: { contents: "write", "pull-requests": "write", issues: "write" },
-          steps:
-            [
-              { uses: "actions/checkout@v7" },
-              {
-                uses: "canidae-solutions/lix-quick-install-action@v5",
-                with: { lix_conf: "extra-experimental-features = pipe-operator" },
-              },
-              {
-                env: { LON_LABELS: "lon,bot", LON_TOKEN: "${{ secrets.GITHUB_TOKEN }}" },
-                run: "nix run --inputs-from . nixpkgs#lon -- bot github",
-              },
-            ],
+          uses: "canidae-solutions/lix-quick-install-action@v5",
+          with: { lix_conf: "extra-experimental-features = pipe-operator" },
         },
+        {
+          env: { LON_LABELS: "lon,bot", LON_TOKEN: "${{ secrets.GITHUB_TOKEN }}" },
+          run: "nix run --inputs-from . nixpkgs#lon -- bot github",
+        },
+      ],
     },
+  },
 }

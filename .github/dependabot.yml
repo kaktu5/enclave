@@ -1,18 +1,17 @@
 {
-  updates:
-    [
-      {
-        package-ecosystem: "nix",
-        directory: "/",
-        schedule: { interval: "weekly", day: "friday", time: "00:00" },
-        groups: { dependencies: { patterns: ["*"] } },
-      },
-      {
-        package-ecosystem: "cargo",
-        directory: "/",
-        schedule: { interval: "weekly", day: "friday", time: "00:00" },
-        groups: { dependencies: { patterns: ["*"] } },
-      },
-    ],
+  updates: [
+    {
+      package-ecosystem: "nix",
+      directory: "/",
+      schedule: { interval: "weekly", day: "friday", time: "00:00" },
+      groups: { dependencies: { patterns: ["*"] } },
+    },
+    {
+      package-ecosystem: "cargo",
+      directory: "/",
+      schedule: { interval: "weekly", day: "friday", time: "00:00" },
+      groups: { dependencies: { patterns: ["*"] } },
+    },
+  ],
   version: 2,
 }
