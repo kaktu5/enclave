@@ -7,9 +7,9 @@
       "owner": "nix-community",
       "repo": "fenix",
       "branch": "main",
-      "revision": "2c8aa5a4973099bf80e8664a6203ac5f35341036",
-      "url": "https://github.com/nix-community/fenix/archive/2c8aa5a4973099bf80e8664a6203ac5f35341036.tar.gz",
-      "hash": "sha256-2mOv+iADHthGudua47k93zLVeMyb23pFHTNLpfVqjp8="
+      "revision": "921b377ea827e224bf2b590aabcd2c13fca0e744",
+      "url": "https://github.com/nix-community/fenix/archive/921b377ea827e224bf2b590aabcd2c13fca0e744.tar.gz",
+      "hash": "sha256-Fr6SIBi9wFWXQQyuuZhwBDgC2AM4iIvbANyMtkPq9/U="
     }
   }
 }
